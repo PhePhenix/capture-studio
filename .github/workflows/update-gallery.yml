@@ -1,0 +1,59 @@
+name: Update photo gallery
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build gallery data
+        run: |
+          python - <<'PY'
+          import glob, json
+          from pathlib import Path
+
+          base = Path('assets/js')
+          data_js = base / 'data.js'
+          old_text = data_js.read_text(encoding='utf-8') if data_js.exists() else ''
+
+          try:
+              start = old_text.index('{', old_text.index('window.CAPTURE_DATA'))
+              end = old_text.rfind('}') + 1
+              current = json.loads(old_text[start:end])
+          except Exception:
+              current = {"categories": [], "photos": []}
+
+          for request_path in glob.glob('photo-requests/*.json'):
+              with open(request_path, 'r', encoding='utf-8') as handle:
+                  request = json.load(handle)
+              photo = {
+                  "src": request['photo'],
+                  "category": request['category'],
+                  "title": request['title'],
+                  "series": request.get('series') or "Portfolio"
+              }
+              if photo not in current['photos']:
+                  current['photos'].append(photo)
+
+          data_js.write_text('window.CAPTURE_DATA = ' + json.dumps(current, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
+          PY
+
+      - name: Commit gallery update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/data.js
+          if git diff --cached --quiet; then
+            echo "No gallery changes"
+          else
+            git commit -m "Mettre à jour la galerie"
+            git push
+          fi

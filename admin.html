@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Administration — Capture Studio</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="admin-logo" href="./"><span>CS</span><strong>Capture Studio</strong></a>
+    <nav class="admin-nav" aria-label="Administration">
+      <button class="active" type="button" data-panel="photos">Photographies</button>
+      <button type="button" data-panel="settings">Réglages du site</button>
+      <button type="button" data-panel="content">Contenus</button>
+    </nav>
+  </aside>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <div><p class="eyebrow eyebrow--dark">Tableau de bord</p><h1 id="admin-heading">Photographies</h1></div>
+      <a class="button button--dark" href="./" target="_blank">Voir le site ↗</a>
+    </header>
+
+    <section class="dashboard-panel active" id="panel-photos">
+      <div class="admin-grid">
+        <form class="admin-card" id="admin-form">
+          <h2>Publier une photographie</h2>
+          <div class="github-fields">
+            <label>Référence du dépôt GitHub<input name="repo" placeholder="utilisateur/capture-studio" required></label>
+            <label>Jeton GitHub<input name="token" type="password" placeholder="github_pat_..." autocomplete="off" required></label>
+          </div>
+          <p class="admin-help">Permission : <strong>Contents</strong> et <strong>Pull requests</strong>. Le jeton reste uniquement dans cette session.</p>
+          <label class="dropzone"><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><img class="upload-preview hidden" id="preview" alt="Prévisualisation"><span id="dropzone-label">Choisir une photographie</span></label>
+          <div class="admin-row"><label>Titre<input name="title" required></label><label>Catégorie<select name="category" required><option value="ferroviaire">Ferro</option><option value="urbain">Urbanisme</option><option value="portrait">Portrait</option><option value="evenementiel">Événementiel</option><option value="automobile">Automobile</option><option value="paysage">Paysage</option><option value="chat">Animaux</option><option value="autres">Autres projets</option></select></label></div>
+          <div class="admin-row"><label>Série<input name="series" placeholder="Nom de la série"></label><label>Date<input name="date" type="date"></label></div>
+          <label>Description<textarea name="description" rows="3"></textarea></label>
+          <button class="button button--dark" type="submit">Créer une demande de publication</button>
+          <p class="admin-message" id="photo-message"></p>
+        </form>
+        <aside class="admin-summary"><h2>Processus de publication</h2><ol><li><span>1</span><div><strong>Préparer</strong><p>Sélectionnez la photo et ses informations.</p></div></li><li><span>2</span><div><strong>Valider</strong><p>Une Pull Request est créée sur GitHub.</p></div></li><li><span>3</span><div><strong>Publier</strong><p>Fusionnez la demande pour mettre le site à jour.</p></div></li></ol></aside>
+      </div>
+    </section>
+
+    <section class="dashboard-panel" id="panel-settings">
+      <form class="admin-card wide-card" id="settings-form">
+        <h2>Informations générales</h2>
+        <div class="github-fields"><label>Référence du dépôt GitHub<input name="repo" required></label><label>Jeton GitHub<input name="token" type="password" required></label></div>
+        <div class="admin-row"><label>Nom du site<input name="siteName" value="Capture Studio"></label><label>Adresse e-mail<input name="email" type="email" placeholder="contact@exemple.fr"></label></div>
+        <h3>Réseaux sociaux</h3>
+        <div class="admin-row"><label>Instagram — lien complet<input name="instagram" type="url" placeholder="https://instagram.com/"></label><label>TikTok — lien complet<input name="tiktok" type="url" placeholder="https://tiktok.com/@..."></label></div>
+        <label>Discord — lien complet<input name="discord" type="url" placeholder="https://discord.gg/"></label>
+        <button class="button button--dark" type="submit">Proposer les réglages</button><p class="admin-message" id="settings-message"></p>
+      </form>
+    </section>
+
+    <section class="dashboard-panel" id="panel-content">
+      <form class="admin-card wide-card" id="content-form">
+        <h2>Textes du site</h2>
+        <div class="github-fields"><label>Référence du dépôt GitHub<input name="repo" required></label><label>Jeton GitHub<input name="token" type="password" required></label></div>
+        <div class="admin-row"><label>Accroche du haut<input name="heroEyebrow"></label><label>Slogan<input name="heroTagline"></label></div>
+        <label>Titre de présentation<input name="aboutTitle"></label>
+        <label>Premier paragraphe « À propos »<textarea name="aboutText" rows="4"></textarea></label>
+        <label>Second paragraphe « À propos »<textarea name="aboutTextSecond" rows="4"></textarea></label>
+        <label>Titre de contact<input name="contactTitle"></label>
+        <label>Texte de contact<textarea name="contactText" rows="3"></textarea></label>
+        <button class="button button--dark" type="submit">Proposer les nouveaux textes</button><p class="admin-message" id="content-message"></p>
+      </form>
+    </section>
+  </main>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

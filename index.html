@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11110f" />
+  <link rel="icon" type="image/png" href="icon-site.png" />
+  <link rel="apple-touch-icon" href="icon-site.png" />
+  <meta property="og:image" content="icon-site.png" />
+  <meta property="og:title" content="Capture Studio — Photographe" />
+  <title>Capture Studio — Photographe</title>
+  <meta name="description" content="Portfolio photographique : ferroviaire, urbain, portrait, événementiel, automobile, paysage et créations personnelles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="hero" id="accueil">
+    <div class="hero__background" aria-hidden="true"></div>
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="nav__brand" href="#accueil" aria-label="Capture Studio — Accueil">
+        <img class="nav__brand-mark" src="icon-site.png" alt="" />
+        <span>Capture Studio</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav__links" id="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#specialites">Spécialités</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero__content container">
+      <p class="eyebrow">Photographie authentique & spontanée</p>
+      <h1><span>Capture</span> Studio</h1>
+      <p class="hero__tagline">Immortaliser l'instant, révéler les détails.</p>
+      <a class="button button--light" href="#portfolio">
+        Découvrir mes réalisations
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="specialties section" id="specialites">
+      <div class="container">
+        <div class="section__heading">
+          <div>
+            <p class="eyebrow eyebrow--dark">Mes univers</p>
+            <h2>Photographier ce qui compte.</h2>
+          </div>
+          <p>Chaque sujet raconte une histoire. Je cherche la lumière, le mouvement et l'émotion juste.</p>
+        </div>
+        <div class="specialties__grid" id="specialties-grid"></div>
+      </div>
+    </section>
+
+    <section class="portfolio section" id="portfolio">
+      <div class="container">
+        <div class="portfolio__header">
+          <div>
+            <p class="eyebrow">Portfolio</p>
+            <h2>Mes dernières réalisations</h2>
+          </div>
+          <div class="filters" id="filters" aria-label="Filtrer les photographies"></div>
+        </div>
+        <div class="gallery" id="gallery" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="about section" id="apropos">
+      <div class="container about__grid">
+        <div class="about__image" role="img" aria-label="Photographe en action"></div>
+        <div class="about__content">
+          <p class="eyebrow eyebrow--dark">Qui suis-je ?</p>
+          <h2>Passionné par les instants qui ne reviennent pas.</h2>
+          <p>Capture Studio est née d'une curiosité naturelle pour les lieux, les machines, les visages et les émotions. Mon approche est directe : observer, attendre, puis déclencher au bon moment.</p>
+          <p>Du train à la route, du portrait à l'événement, je travaille avec la même exigence — une image sincère, soignée et durable.</p>
+          <div class="about__stats">
+            <div><strong>7</strong><span>univers photographiques</span></div>
+            <div><strong>100%</strong><span>passionné</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container contact__grid">
+        <div>
+          <p class="eyebrow">Me contacter</p>
+          <h2>Votre projet mérite une belle histoire.</h2>
+          <p>Discutons de vos envies et trouvons ensemble la meilleure façon de les immortaliser.</p>
+          <div class="contact__socials">
+            <a href="https://www.instagram.com/luca.photo83?gwpx=NzdkOXd0MHhqZmo3" id="instagram-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
+            <a href="https://discord.gg/WjVtJvbcQn" id="discord-link" target="_blank" rel="noopener noreferrer" aria-label="Discord">Discord ↗</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="field-row">
+            <label>Nom et prénom<input name="name" required autocomplete="name" /></label>
+            <label>Adresse e-mail<input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <div class="field-row">
+            <label>Type de prestation
+              <select name="type" required>
+                <option value="">Sélectionner</option>
+                <option>Ferro</option><option>Urbanisme</option><option>Portrait</option><option>Animaux</option>
+                <option>Événementiel</option><option>Automobile</option><option>Paysage</option>
+                <option>Autre projet</option>
+              </select>
+            </label>
+            <label>Date souhaitée<input name="date" type="date" /></label>
+          </div>
+          <label>Description du projet<textarea name="message" rows="5" required></textarea></label>
+          <button class="button button--dark" type="submit">Envoyer la demande <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="nav__brand" href="#accueil"><img class="nav__brand-mark" src="icon-site.png" alt="" /><span>Capture Studio</span></a>
+      <p>© <span id="year"></span> Capture Studio</p>
+      <a href="admin.html">Administration</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox__close" type="button" aria-label="Fermer">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Photo précédente">‹</button>
+    <figure><img id="lightbox-image" alt="" /><figcaption id="lightbox-caption"></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Photo suivante">›</button>
+  </dialog>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
