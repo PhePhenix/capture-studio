@@ -10,11 +10,11 @@ window.CAPTURE_DATA = {
     { id: "autres", name: "Autres projets", description: "Créations personnelles", image: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=900&q=85" }
   ],
   photos: [
-    { src: "photos/ferro-1.jpg", category: "ferroviaire", title: "203 ZOU", series: "Ferro" },
-    { src: "photos/chat-1.png", category: "chat", title: "Chat endormi", series: "Animaux" },
-    { src: "photos/portrait-A.1.jpg", category: "portrait", title: "Portrait urbain", series: "Portraits A" },
-    { src: "photos/portrait-A.2.jpg", category: "portrait", title: "Sous les projecteurs", series: "Portraits A" },
-    { src: "photos/portrait-A.3.jpg", category: "portrait", title: "Portrait architectural", series: "Portraits A" },
-    { src: "photos/urbanisme-1.jpg", category: "urbain", title: "Tour historique", series: "Urbanisme" }
+    { src: "photos/ferro-1.jpg", category: "ferroviaire", title: "Ferro", series: "Ferro" },
+    { src: "photos/chat-1.png", category: "chat", title: "Animaux", series: "Animaux" },
+    { src: "photos/portrait-A.1.jpg", category: "portrait", title: "Portrait 1", series: "Portraits" },
+    { src: "photos/portrait-A.2.jpg", category: "portrait", title: "Portrait 2", series: "Portraits" },
+    { src: "photos/portrait-A.3.jpg", category: "portrait", title: "Portrait 3", series: "Portraits" },
+    { src: "photos/urbanisme-1.jpg", category: "urbain", title: "Urbanisme", series: "Urbanisme" }
   ]
 };
