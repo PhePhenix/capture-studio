@@ -40,12 +40,29 @@ async function createBranch(repo, token, prefix) {
   return { branch, branchName };
 }
 
-async function putFile(repo, token, branchName, path, content, message) {
-  const contentBase64 = typeof content === "string" ? utf8Base64(content) : content;
+async function putFile(repo, token, branchName, path, content, message, alreadyBase64 = false) {
+  const existingResponse = await fetch(
+    `https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branchName)}`,
+    { headers: githubHeaders(token) }
+  );
+  let sha;
+  if (existingResponse.ok) {
+    sha = (await existingResponse.json()).sha;
+  } else if (existingResponse.status !== 404) {
+    const error = await existingResponse.json();
+    throw new Error(error.message || `Impossible de vérifier ${path}.`);
+  }
+
+  const contentBase64 = alreadyBase64 ? content : utf8Base64(content);
+  const payload = { message, branch: branchName, content: contentBase64 };
+  if (sha) payload.sha = sha;
   const response = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    method: "PUT", headers: githubHeaders(token), body: JSON.stringify({ message, branch: branchName, content: contentBase64 })
+    method: "PUT", headers: githubHeaders(token), body: JSON.stringify(payload)
   });
-  if (!response.ok) throw new Error(`Impossible d’enregistrer ${path}.`);
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.message || `Impossible d’enregistrer ${path}.`);
+  }
 }
 
 async function createPullRequest(repo, token, branch, branchName, title, body) {
@@ -70,7 +87,7 @@ photoForm.addEventListener("submit", async (event) => {
     const photoPath = `photos/${Date.now()}-${safeTitle}.${extension}`;
     const bytes = await file.arrayBuffer();
     const binary = btoa(String.fromCharCode(...new Uint8Array(bytes)));
-    await putFile(repo, token, branchName, photoPath, binary, `Ajouter ${values.get("title")}`);
+    await putFile(repo, token, branchName, photoPath, binary, `Ajouter ${values.get("title")}`, true);
 
     const metadata = { title: values.get("title"), category: values.get("category"), series: values.get("series") || "", date: values.get("date") || "", description: values.get("description") || "", photo: photoPath, status: "pending" };
     await putFile(repo, token, branchName, `photo-requests/${safeTitle}-${Date.now()}.json`, JSON.stringify(metadata, null, 2), `Préparer ${values.get("title")} pour validation`);
